@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inline Test - Booking Embed</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    button {
+      background: #ff7a00;
+      color: white;
+      padding: 16px 32px;
+      font-size: 18px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 10px 0;
+      display: block;
+    }
+    button:hover {
+      background: #e86e00;
+    }
+  </style>
+</head>
+<body>
+  <h1>Booking Embed Test</h1>
+  <p>Click the button to open the booking modal:</p>
+
+  <button id="testBtn">Open Booking Modal</button>
+  <button data-open-booking>Open with data-open-booking</button>
+
+  <!-- Inline embed script -->
+  <script>
+    (function() {
+      'use strict';
+
+      const BOOKING_URL = 'https://booker-jai-4-jdg3x1d33-jai-rams-projects-26879cb5.vercel.app';
+      let modalIframe = null;
+      let modalOverlay = null;
+      let isOpen = false;
+
+      function createModal() {
+        console.log('Creating modal...');
+        if (modalOverlay) {
+          console.log('Modal already exists');
+          return;
+        }
+
+        modalOverlay = document.createElement('div');
+        modalOverlay.style.cssText = `
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100vw;
+          height: 100vh;
+          background: rgba(0, 0, 0, 0.7);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          z-index: 999999;
+          display: none;
+          align-items: center;
+          justify-content: center;
+        `;
+
+        modalIframe = document.createElement('iframe');
+        modalIframe.src = BOOKING_URL;
+        modalIframe.style.cssText = `
+          width: 100%;
+          height: 100%;
+          border: none;
+          background: white;
+        `;
+        modalIframe.setAttribute('allow', 'payment');
+        modalIframe.setAttribute('title', 'Booking Form');
+
+        modalOverlay.appendChild(modalIframe);
+        document.body.appendChild(modalOverlay);
+        console.log('Modal created and appended to body');
+
+        modalOverlay.addEventListener('click', function(e) {
+          if (e.target === modalOverlay) {
+            closeBooking();
+          }
+        });
+
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && isOpen) {
+            closeBooking();
+          }
+        });
+      }
+
+      function openBooking() {
+        console.log('openBooking() called');
+        createModal();
+        modalOverlay.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        isOpen = true;
+        console.log('Modal should be visible now');
+      }
+
+      function closeBooking() {
+        console.log('closeBooking() called');
+        if (modalOverlay) {
+          modalOverlay.style.display = 'none';
+          document.body.style.overflow = '';
+          isOpen = false;
+        }
+      }
+
+      window.addEventListener('message', function(event) {
+        if (event.data === 'closeBooking') {
+          closeBooking();
+          return;
+        }
+
+        if (event.data && event.data.action === 'triggerCall' && event.data.phone) {
+          window.location.href = 'tel:' + event.data.phone;
+          return;
+        }
+
+        if (event.data && event.data.source === 'booking_form') {
+          if (event.data.event === 'booking_closed') {
+            closeBooking();
+          }
+          if (event.data.event === 'booking_completed') {
+            console.log('Booking completed:', event.data.data);
+          }
+        }
+      });
+
+      function attachClickHandlers() {
+        console.log('Attaching click handlers...');
+        var triggers = document.querySelectorAll('[data-open-booking]');
+        console.log('Found ' + triggers.length + ' elements with data-open-booking');
+        triggers.forEach(function(trigger) {
+          if (!trigger.hasAttribute('data-booking-attached')) {
+            trigger.setAttribute('data-booking-attached', 'true');
+            trigger.addEventListener('click', function(e) {
+              e.preventDefault();
+              console.log('data-open-booking clicked');
+              openBooking();
+            });
+            trigger.style.cursor = 'pointer';
+          }
+        });
+      }
+
+      function init() {
+        console.log('Initializing booking embed...');
+        attachClickHandlers();
+        console.log('Initialization complete');
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+
+      var observer = new MutationObserver(function() {
+        attachClickHandlers();
+      });
+
+      if (document.body) {
+        observer.observe(document.body, {
+          childList: true,
+          subtree: true
+        });
+      }
+
+      window.openBooking = openBooking;
+      window.closeBooking = closeBooking;
+
+      console.log('Booking embed script loaded');
+      console.log('window.openBooking:', typeof window.openBooking);
+    })();
+  </script>
+
+  <script>
+    // Test manual button click
+    document.getElementById('testBtn').addEventListener('click', function() {
+      console.log('Manual button clicked');
+      window.openBooking();
+    });
+  </script>
+</body>
+</html>

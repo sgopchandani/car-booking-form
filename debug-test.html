@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debug Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      background: #f0f0f0;
+    }
+    button {
+      background: #ff7a00;
+      color: white;
+      padding: 16px 32px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 10px;
+    }
+    #console {
+      background: black;
+      color: lime;
+      padding: 20px;
+      margin-top: 20px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 14px;
+      min-height: 200px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Debug Test</h1>
+
+  <button data-open-booking>Test Button (data-open-booking)</button>
+  <button onclick="testClick()">Test Button (onclick)</button>
+
+  <div id="console"></div>
+
+  <script>
+    const consoleDiv = document.getElementById('console');
+
+    function log(msg) {
+      console.log(msg);
+      consoleDiv.innerHTML += msg + '<br>';
+    }
+
+    function testClick() {
+      log('Button clicked!');
+      if (typeof window.openBooking === 'function') {
+        log('openBooking function exists, calling it...');
+        window.openBooking();
+      } else {
+        log('ERROR: openBooking function not found!');
+      }
+    }
+
+    log('Page loaded');
+
+    // Check if script loaded
+    setTimeout(() => {
+      log('Checking after 1 second...');
+      log('window.openBooking: ' + typeof window.openBooking);
+      log('window.closeBooking: ' + typeof window.closeBooking);
+    }, 1000);
+  </script>
+
+  <!-- Load the booking embed script -->
+  <script src="booking-embed.js"></script>
+
+  <script>
+    log('Embed script tag added');
+  </script>
+</body>
+</html>

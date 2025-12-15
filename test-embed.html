@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Embed Test</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      background: #f8fafc;
+    }
+
+    h1 {
+      color: #1e293b;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #64748b;
+      margin-bottom: 40px;
+    }
+
+    .test-section {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .test-section h2 {
+      color: #334155;
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    .btn {
+      background: #ff7a00;
+      color: white;
+      padding: 16px 32px;
+      font-size: 18px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin: 10px 10px 10px 0;
+    }
+
+    .btn:hover {
+      background: #e86e00;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(255, 122, 0, 0.3);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: #3b82f6;
+    }
+
+    .btn-secondary:hover {
+      background: #2563eb;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 14px;
+      color: #e11d48;
+    }
+
+    .embed-container {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🚗 Booking Embed Test Page</h1>
+  <p>Test all three methods of opening the booking modal</p>
+
+  <!-- Test 1: data-open-booking attribute -->
+  <div class="test-section">
+    <h2>Test 1: Auto-attached Button</h2>
+    <p>Uses <code>data-open-booking</code> attribute - automatically detected by the script</p>
+    <button class="btn" data-open-booking>Book Now (Auto-attached)</button>
+  </div>
+
+  <!-- Test 2: onclick handler -->
+  <div class="test-section">
+    <h2>Test 2: Manual onclick Handler</h2>
+    <p>Calls <code>openBooking()</code> function directly</p>
+    <button class="btn btn-secondary" onclick="openBooking()">Book Now (onclick)</button>
+  </div>
+
+  <!-- Test 3: Programmatic call -->
+  <div class="test-section">
+    <h2>Test 3: Custom JavaScript</h2>
+    <p>Custom event listener calling <code>window.openBooking()</code></p>
+    <button class="btn" id="custom-trigger">Book Now (Custom JS)</button>
+  </div>
+
+  <!-- Test 4: Inline embed -->
+  <div class="test-section">
+    <h2>Test 4: Inline Embed</h2>
+    <p>Uses <code>&lt;booking-embed&gt;</code> custom element for inline display</p>
+    <div class="embed-container">
+      <booking-embed></booking-embed>
+    </div>
+  </div>
+
+  <!-- Load the booking embed script -->
+  <script src="booking-embed.js"></script>
+
+  <!-- Custom trigger test -->
+  <script>
+    document.getElementById('custom-trigger').addEventListener('click', function() {
+      console.log('Custom trigger clicked - opening booking modal');
+      window.openBooking();
+    });
+
+    // Log when booking completes
+    window.addEventListener('message', function(event) {
+      if (event.data && event.data.source === 'booking_form') {
+        console.log('Booking event received:', event.data);
+      }
+    });
+  </script>
+</body>
+</html>

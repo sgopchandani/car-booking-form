@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WordPress Integration Guide</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #f5f5f5;
+      line-height: 1.6;
+    }
+    h1 { color: #ff7a00; margin-bottom: 10px; }
+    h2 { color: #333; margin-top: 40px; border-bottom: 2px solid #ff7a00; padding-bottom: 8px; }
+    h3 { color: #555; margin-top: 30px; }
+    .step { background: white; padding: 20px; margin: 20px 0; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .code-block {
+      background: #2d2d2d;
+      color: #f8f8f2;
+      padding: 20px;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 15px 0;
+      font-family: 'Monaco', 'Courier New', monospace;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .inline-code {
+      background: #f4f4f4;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: monospace;
+      color: #c7254e;
+    }
+    .note {
+      background: #e7f3ff;
+      border-left: 4px solid #2196F3;
+      padding: 15px;
+      margin: 20px 0;
+    }
+    .warning {
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      padding: 15px;
+      margin: 20px 0;
+    }
+    .success {
+      background: #d4edda;
+      border-left: 4px solid #28a745;
+      padding: 15px;
+      margin: 20px 0;
+    }
+    .button-demo {
+      background: #ff7a00;
+      color: white;
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .button-demo:hover {
+      background: #e86e00;
+      transform: translateY(-2px);
+    }
+    ul { padding-left: 20px; }
+    li { margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <h1>📘 WordPress Integration Guide</h1>
+  <p>Complete guide to integrate the booking form into your WordPress website.</p>
+
+  <div class="success">
+    <strong>✅ What You'll Get:</strong><br>
+    A popup booking window that opens when users click any button or link on your WordPress site.
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="step">
+    <h2>Step 1: Add Script to WordPress Header</h2>
+    <p>Add this script tag to your WordPress theme header. You have two options:</p>
+
+    <h3>Option A: Using Theme Editor (Recommended)</h3>
+    <ol>
+      <li>Go to <strong>Appearance → Theme File Editor</strong> in WordPress admin</li>
+      <li>Find and open <strong>header.php</strong> or <strong>theme.json</strong></li>
+      <li>Add this code just before the <span class="inline-code">&lt;/head&gt;</span> closing tag:</li>
+    </ol>
+
+    <div class="code-block">&lt;!-- Booking Form Integration --&gt;
+&lt;script src="https://booker-jai-4.vercel.app/booking-embed-popup.js"&gt;&lt;/script&gt;</div>
+
+    <h3>Option B: Using a Plugin</h3>
+    <ol>
+      <li>Install plugin: <strong>Insert Headers and Footers</strong> or <strong>WPCode</strong></li>
+      <li>Go to plugin settings</li>
+      <li>Paste the script tag in the "Header" section</li>
+    </ol>
+
+    <div class="note">
+      <strong>💡 Note:</strong> This script is lightweight (3.4KB) and won't slow down your website.
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step">
+    <h2>Step 2: Add Booking Button to Your Page</h2>
+    <p>You can add a booking button anywhere on your WordPress site using three methods:</p>
+
+    <h3>Method 1: HTML Button (Most Common)</h3>
+    <p>Add this code in any page/post using the <strong>HTML block</strong> or <strong>Custom HTML widget</strong>:</p>
+
+    <div class="code-block">&lt;button onclick="openBooking()" class="wp-block-button__link"&gt;
+  Book Your Service
+&lt;/button&gt;</div>
+
+    <h3>Method 2: Link/Text Button</h3>
+    <div class="code-block">&lt;a href="#" onclick="openBooking(); return false;"&gt;
+  Click here to book
+&lt;/a&gt;</div>
+
+    <h3>Method 3: Using Data Attribute (Auto-Attach)</h3>
+    <p>Add <span class="inline-code">data-open-booking</span> attribute to any element:</p>
+    <div class="code-block">&lt;button class="my-custom-button" data-open-booking&gt;
+  Book Now
+&lt;/button&gt;
+
+&lt;!-- Works with any element --&gt;
+&lt;div data-open-booking style="cursor: pointer;"&gt;
+  📅 Schedule Service
+&lt;/div&gt;</div>
+
+    <div class="note">
+      <strong>💡 Pro Tip:</strong> The script automatically finds all elements with <span class="inline-code">data-open-booking</span> and makes them clickable!
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step">
+    <h2>Step 3: Styling Your Button (Optional)</h2>
+    <p>Add custom CSS to match your website's design:</p>
+
+    <h3>Example: Orange Gradient Button</h3>
+    <div class="code-block">&lt;style&gt;
+.booking-btn {
+  background: linear-gradient(135deg, #ff7a00 0%, #e86e00 100%);
+  color: white;
+  padding: 16px 32px;
+  font-size: 18px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+.booking-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+&lt;/style&gt;
+
+&lt;button onclick="openBooking()" class="booking-btn"&gt;
+  Book Your Service Now
+&lt;/button&gt;</div>
+
+    <h3>Example: Floating Action Button</h3>
+    <div class="code-block">&lt;style&gt;
+.floating-booking-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #ff7a00;
+  color: white;
+  padding: 18px 24px;
+  border-radius: 50px;
+  border: none;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(255, 122, 0, 0.4);
+  z-index: 9999;
+  transition: all 0.3s;
+}
+.floating-booking-btn:hover {
+  background: #e86e00;
+  box-shadow: 0 6px 20px rgba(255, 122, 0, 0.6);
+  transform: scale(1.05);
+}
+&lt;/style&gt;
+
+&lt;button onclick="openBooking()" class="floating-booking-btn"&gt;
+  📅 Book Now
+&lt;/button&gt;</div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="step">
+    <h2>Step 4: Test Your Integration</h2>
+    <ol>
+      <li>Save your changes and visit your WordPress site</li>
+      <li>Click the booking button</li>
+      <li>A popup window should open with the booking form</li>
+      <li>Test the entire booking flow</li>
+      <li>Click the X button to close the popup</li>
+    </ol>
+
+    <div class="success">
+      <strong>✅ Expected Behavior:</strong><br>
+      • Popup opens centered on screen (1000x800px)<br>
+      • Booking form appears immediately (no extra clicks needed)<br>
+      • X button closes the popup window<br>
+      • Works on desktop and mobile devices
+    </div>
+  </div>
+
+  <!-- COMPLETE EXAMPLES -->
+  <div class="step">
+    <h2>Complete Examples</h2>
+
+    <h3>Example 1: Simple Button</h3>
+    <div class="code-block">&lt;!-- Just add this to any page --&gt;
+&lt;button onclick="openBooking()" style="background: #ff7a00; color: white; padding: 14px 28px; border: none; border-radius: 6px; font-size: 16px; cursor: pointer;"&gt;
+  Book Your Service
+&lt;/button&gt;</div>
+
+    <h3>Example 2: Header Navigation Button</h3>
+    <div class="code-block">&lt;!-- Add to your navigation menu --&gt;
+&lt;li class="menu-item"&gt;
+  &lt;a href="#" onclick="openBooking(); return false;"&gt;Book Now&lt;/a&gt;
+&lt;/li&gt;</div>
+
+    <h3>Example 3: Call-to-Action Section</h3>
+    <div class="code-block">&lt;div style="text-align: center; padding: 60px 20px; background: #f8f9fa;"&gt;
+  &lt;h2&gt;Ready to Get Started?&lt;/h2&gt;
+  &lt;p&gt;Book your vehicle service in just a few clicks&lt;/p&gt;
+  &lt;button onclick="openBooking()" style="background: #ff7a00; color: white; padding: 18px 36px; border: none; border-radius: 8px; font-size: 18px; font-weight: 600; cursor: pointer; margin-top: 20px;"&gt;
+    Schedule Now →
+  &lt;/button&gt;
+&lt;/div&gt;</div>
+
+    <h3>Example 4: Using Elementor/WPBakery</h3>
+    <p>If you're using a page builder:</p>
+    <ol>
+      <li>Add a <strong>Button widget</strong></li>
+      <li>In the button settings, add custom attribute: <span class="inline-code">onclick</span> = <span class="inline-code">openBooking()</span></li>
+      <li>Or set the link to: <span class="inline-code">#</span> and add the onclick in Custom CSS/JS</li>
+    </ol>
+  </div>
+
+  <!-- TROUBLESHOOTING -->
+  <div class="step">
+    <h2>Troubleshooting</h2>
+
+    <h3>❌ Problem: "openBooking is not defined" error</h3>
+    <div class="warning">
+      <strong>Solution:</strong> The script isn't loaded. Make sure you added the script tag to your header (Step 1).
+      Check browser console (F12) to verify the script loaded successfully.
+    </div>
+
+    <h3>❌ Problem: Popup is blocked by browser</h3>
+    <div class="warning">
+      <strong>Solution:</strong> Popup blockers may interfere. Ask users to allow popups from your domain, or
+      the script will show an alert: "Please allow popups for this website to open the booking form."
+    </div>
+
+    <h3>❌ Problem: Button doesn't do anything</h3>
+    <div class="warning">
+      <strong>Solution:</strong> Check that you're calling <span class="inline-code">openBooking()</span> correctly:
+      <ul>
+        <li>Correct: <span class="inline-code">onclick="openBooking()"</span></li>
+        <li>Wrong: <span class="inline-code">onclick="openBooking"</span> (missing parentheses)</li>
+        <li>Wrong: <span class="inline-code">onclick="OpenBooking()"</span> (capital O)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ADVANCED -->
+  <div class="step">
+    <h2>Advanced: Programmatic Control</h2>
+    <p>You can also control the booking popup with JavaScript:</p>
+
+    <div class="code-block">&lt;script&gt;
+// Open booking popup
+openBooking();
+
+// Close booking popup
+closeBooking();
+
+// Open booking after 3 seconds
+setTimeout(function() {
+  openBooking();
+}, 3000);
+
+// Open booking when user scrolls to bottom
+window.addEventListener('scroll', function() {
+  if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight) {
+    openBooking();
+  }
+});
+&lt;/script&gt;</div>
+  </div>
+
+  <!-- QUICK REFERENCE -->
+  <div class="step">
+    <h2>Quick Reference</h2>
+
+    <table style="width: 100%; border-collapse: collapse;">
+      <tr style="background: #f8f9fa;">
+        <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">Function</th>
+        <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">Description</th>
+      </tr>
+      <tr>
+        <td style="padding: 12px; border: 1px solid #ddd;"><span class="inline-code">openBooking()</span></td>
+        <td style="padding: 12px; border: 1px solid #ddd;">Opens the booking popup window</td>
+      </tr>
+      <tr style="background: #f8f9fa;">
+        <td style="padding: 12px; border: 1px solid #ddd;"><span class="inline-code">closeBooking()</span></td>
+        <td style="padding: 12px; border: 1px solid #ddd;">Closes the booking popup window</td>
+      </tr>
+      <tr>
+        <td style="padding: 12px; border: 1px solid #ddd;"><span class="inline-code">data-open-booking</span></td>
+        <td style="padding: 12px; border: 1px solid #ddd;">Add to any element to auto-attach click handler</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="success" style="margin-top: 40px;">
+    <strong>🎉 You're All Set!</strong><br>
+    If you have any issues, check the browser console (F12) for error messages.
+  </div>
+
+</body>
+</html>

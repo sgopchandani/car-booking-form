@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WordPress Button Test</title>
+
+  <!-- Step 1: Add this to WordPress header -->
+  <script src="https://booker-jai-4.vercel.app/booking-embed-popup.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    h1 {
+      color: #333;
+    }
+    .info-box {
+      background: #e7f3ff;
+      border-left: 4px solid #2196F3;
+      padding: 15px;
+      margin: 20px 0;
+    }
+    .wp-button {
+      background: #ff7a00;
+      color: white;
+      padding: 16px 32px;
+      font-size: 18px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .wp-button:hover {
+      background: #e86e00;
+      transform: translateY(-1px);
+    }
+    code {
+      background: #f4f4f4;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <h1>WordPress Button Integration Test</h1>
+
+  <div class="info-box">
+    <strong>✅ This simulates your WordPress button</strong><br>
+    Click the button below to test the booking popup.
+  </div>
+
+  <h2>Your WordPress Button:</h2>
+
+  <!-- Step 2: Your existing WordPress button with onclick added -->
+  <button class="wp-button" onclick="openBooking()">
+    Book Your Service
+  </button>
+
+  <hr style="margin: 40px 0; border: none; border-top: 1px solid #ddd;">
+
+  <h2>Copy-Paste for WordPress:</h2>
+
+  <h3>1. Add to Header (Appearance → Theme Editor):</h3>
+  <pre><code>&lt;script src="https://booker-jai-4.vercel.app/booking-embed-popup.js"&gt;&lt;/script&gt;</code></pre>
+
+  <h3>2. Add to Your Button:</h3>
+  <pre><code>onclick="openBooking()"</code></pre>
+
+  <h3>Full Button Example:</h3>
+  <pre><code>&lt;button onclick="openBooking()" class="your-class"&gt;Book Your Service&lt;/button&gt;</code></pre>
+
+</body>
+</html>
