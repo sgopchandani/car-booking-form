@@ -1,5 +1,15 @@
+/**
+ * ⚠️ DEPRECATED - Use booking-embed-iframe.js instead
+ *
+ * This script opens a popup window (window.open).
+ * The new iframe modal approach is preferred for better UX.
+ *
+ * Use: booking-embed-iframe.js
+ */
 (function() {
   'use strict';
+
+  console.warn('⚠️ DEPRECATED: booking-embed-popup.js - Use booking-embed-iframe.js instead');
 
   const BOOKING_URL = 'https://booker-jai-4.vercel.app';
   let bookingWindow = null;

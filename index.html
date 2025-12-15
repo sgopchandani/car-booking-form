@@ -3177,8 +3177,17 @@
         /* ignore */
       }
 
-      // Initialize booking form on page load
+      // Auto-start booking (always, or when ?embed=true)
+      const urlParams = new URLSearchParams(window.location.search);
+      const isEmbed = urlParams.get('embed') === 'true';
+
+      // Initialize booking form
       initBookingForm();
+
+      // Log embed mode for debugging
+      if (isEmbed) {
+        console.log('📱 Embed mode: Running inside iframe');
+      }
 
       /* ==========================
      IFRAME SUPPORT (postMessage)
