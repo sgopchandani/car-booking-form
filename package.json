@@ -4,6 +4,7 @@
   "description": "Secure car service booking form with Vercel backend",
   "private": true,
   "scripts": {
+    "start": "node local-server.js",
     "dev": "vercel dev",
     "build": "echo 'No build step required - static HTML'",
     "deploy": "vercel --prod"

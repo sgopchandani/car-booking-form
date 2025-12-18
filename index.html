@@ -2776,7 +2776,14 @@
         </div>
       `;
           host.appendChild(s);
-          $("#closeDone").addEventListener("click", closeModal);
+          $("#closeDone").addEventListener("click", function() {
+            // Send message to parent window to close modal
+            if (window.opener) {
+              window.opener.postMessage("closeBooking", "*");
+            } else if (window.parent !== window) {
+              window.parent.postMessage("closeBooking", "*");
+            }
+          });
           return;
         }
       }
@@ -2970,7 +2977,14 @@
             }
           }
         } catch (e) {
-          console.error(e);
+          console.error("Booking submission error:", e);
+          console.error("Error details:", {
+            message: e.message,
+            stack: e.stack,
+            workshop: state.workshop,
+            date: state.date,
+            time: state.time
+          });
           toast("Submission failed. Please try again or call us.");
           btn && ((btn.disabled = false), (btn.textContent = "Submit"));
         }
@@ -3184,9 +3198,40 @@
       // Initialize booking form
       initBookingForm();
 
+      // Detect if running in iframe
+      const inIframe = window !== window.parent;
+
       // Log embed mode for debugging
       if (isEmbed) {
         console.log('📱 Embed mode: Running inside iframe');
+      }
+
+      // Apply minimal layout fix ONLY when in iframe
+      if (inIframe) {
+        const style = document.createElement('style');
+        style.textContent = `
+          html, body {
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            overflow: hidden !important;
+          }
+          body {
+            background: transparent !important;
+            min-height: 100% !important;
+            display: block !important;
+          }
+          .a-shell {
+            margin: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            max-width: none !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+          }
+        `;
+        document.head.appendChild(style);
       }
 
       /* ==========================
